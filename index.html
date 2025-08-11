@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>모바일 우선 반응형 웹페이지</title>
+  <meta name="description" content="폰에서 보기 좋은, 심플하고 현대적인 반응형 웹 템플릿" />
+  <style>
+    /* ----- 기본 설정 & 테마 ----- */
+    :root{
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --muted-surface:#171a21;
+      --text: #e9eef5;
+      --muted: #9aa5b1;
+      --brand: #7c5cff;
+      --brand-2: #4ecdc4;
+      --ring: #a994ff;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --container: 1100px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root{
+        --bg:#f8fafc;
+        --surface:#ffffff;
+        --muted-surface:#f1f5f9;
+        --text:#0b1220;
+        --muted:#5b6776;
+        --brand:#6941ff;
+        --brand-2:#0ea5a4;
+        --ring:#c7b6ff;
+        --shadow: 0 10px 30px rgba(2,6,23,.08);
+      }
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, "Noto Sans KR", sans-serif;
+      color:var(--text); background:linear-gradient(180deg, var(--bg), #050507);
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--container); margin-inline:auto; padding:0 20px}
+    .btn{display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.1rem; border-radius:999px; font-weight:700; background:var(--brand); color:white; box-shadow:var(--shadow); border:1px solid color-mix(in oklab, var(--brand) 70%, white)}
+    .btn.secondary{background:transparent; color:var(--text); border:1px solid color-mix(in oklab, var(--text) 15%, transparent)}
+    .tag{display:inline-block; padding:.35rem .7rem; border-radius:999px; font-size:.8rem; background:color-mix(in oklab, var(--brand) 20%, transparent); border:1px solid color-mix(in oklab, var(--brand) 35%, transparent)}
+
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(120%) blur(10px); background:color-mix(in oklab, var(--bg) 70%, transparent); border-bottom:1px solid color-mix(in oklab, var(--text) 7%, transparent)}
+    .nav{display:flex; align-items:center; justify-content:space-between; min-height:64px}
+    .brand{display:flex; align-items:center; gap:.6rem; font-weight:800}
+    .brand .logo{inline-size:28px; block-size:28px; border-radius:8px; background:conic-gradient(from 180deg, var(--brand), var(--brand-2)); box-shadow:var(--shadow)}
+    .nav-links{display:none; gap:1rem; align-items:center}
+    .nav-links a{padding:.5rem .8rem; border-radius:999px}
+    .nav-links a:hover, .nav-links a:focus-visible{background:color-mix(in oklab, var(--text) 10%, transparent)}
+    .hamburger{appearance:none; border:0; background:transparent; inline-size:42px; block-size:42px; display:grid; place-items:center; border-radius:10px}
+    .hamburger:focus-visible{outline:2px solid var(--ring); outline-offset:2px}
+    .hamburger span{display:block; inline-size:22px; block-size:2px; background:var(--text); position:relative}
+    .hamburger span::before, .hamburger span::after{content:""; position:absolute; inline-size:100%; block-size:100%; background:inherit; left:0}
+    .hamburger span::before{top:-6px} .hamburger span::after{top:6px}
+
+    .mobile-menu{display:none; padding:12px 0; border-top:1px solid color-mix(in oklab, var(--text) 7%, transparent)}
+    .mobile-menu a{display:block; padding:12px 10px; border-radius:12px}
+    .mobile-menu a:active{background:color-mix(in oklab, var(--text) 12%, transparent)}
+
+    .hero{padding:48px 0 28px; background:radial-gradient(80% 120% at 50% -10%, color-mix(in oklab, var(--brand) 15%, transparent), transparent 55%)}
+    .hero .wrap{display:grid; gap:18px}
+    .eyebrow{display:flex; align-items:center; gap:.6rem}
+    h1{font-size:clamp(1.8rem, 3.6vw + 1rem, 3rem); line-height:1.15; margin:0}
+    .lead{font-size:clamp(1rem, .6vw + .9rem, 1.2rem); color:var(--muted)}
+
+    .cta{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.6rem}
+    .sub{font-size:.9rem; color:var(--muted)}
+
+    section{padding:36px 0}
+    .card{background:var(--surface); border:1px solid color-mix(in oklab, var(--text) 7%, transparent); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px}
+
+    .grid{display:grid; gap:14px}
+    .features .grid{grid-template-columns: 1fr}
+    .feature .icon{inline-size:38px; block-size:38px; border-radius:10px; display:grid; place-items:center; background:color-mix(in oklab, var(--brand) 20%, transparent); border:1px solid color-mix(in oklab, var(--brand) 35%, transparent); font-weight:800}
+
+    .cards{grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))}
+    .thumb{aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:var(--muted-surface); border:1px solid color-mix(in oklab, var(--text) 7%, transparent)}
+
+    footer{border-top:1px solid color-mix(in oklab, var(--text) 7%, transparent); padding:30px 0 50px; color:var(--muted)}
+
+    @media (width >= 48rem){
+      .nav-links{display:flex}
+      .hamburger{display:none}
+      .hero{padding:72px 0 46px}
+      section{padding:50px 0}
+      .features .grid{grid-template-columns: repeat(3, 1fr)}
+      .hero .wrap{grid-template-columns: 1.1fr .9fr; align-items:center}
+    }
+
+    @media (width >= 64rem){
+      .hero{padding:90px 0 64px}
+      .features .grid{gap:18px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#"><span class="logo"></span><span>MyBrand</span></a>
+      <nav class="nav-links">
+        <a href="#features">특징</a>
+        <a href="#gallery">갤러리</a>
+        <a href="#contact">문의</a>
+        <a class="btn" href="#cta">시작하기</a>
+      </nav>
+      <button class="hamburger" aria-label="메뉴 열기" aria-expanded="false"><span></span></button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu container" hidden>
+      <a href="#features">특징</a>
+      <a href="#gallery">갤러리</a>
+      <a href="#contact">문의</a>
+      <a class="btn" href="#cta">시작하기</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container wrap">
+      <div>
+        <div class="eyebrow"><span class="tag">모바일 우선</span><span class="tag">초간단 배포</span></div>
+        <h1>핸드폰에서 바로 예쁘게 보이는 반응형 웹</h1>
+        <p class="lead">이 템플릿은 접근성, 속도, 디자인을 모두 고려했습니다.</p>
+        <div class="cta" id="cta">
+          <a class="btn" href="#features">지금 살펴보기</a>
+          <a class="btn secondary" href="#contact">문의하기</a>
+        </div>
+        <p class="sub">GitHub Pages로 바로 배포 가능.</p>
+      </div>
+      <div class="card">
+        <div class="thumb"><img alt="데모 목업" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1400&auto=format&fit=crop" /></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap">
+      <div>© <span id="year"></span> MyBrand. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.querySelector('.hamburger');
+    const menu = document.getElementById('mobileMenu');
+    btn?.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.setAttribute('aria-label', !open ? '메뉴 닫기' : '메뉴 열기');
+      menu.hidden = open;
+      menu.style.display = open ? 'none' : 'block';
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
