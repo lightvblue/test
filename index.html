@@ -48,6 +48,7 @@
     .btn.secondary{background:transparent; color:var(--text); border:1px solid color-mix(in oklab, var(--text) 15%, transparent)}
     .tag{display:inline-block; padding:.35rem .7rem; border-radius:999px; font-size:.8rem; background:color-mix(in oklab, var(--brand) 20%, transparent); border:1px solid color-mix(in oklab, var(--brand) 35%, transparent)}
 
+    /* ----- 헤더 ----- */
     header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(120%) blur(10px); background:color-mix(in oklab, var(--bg) 70%, transparent); border-bottom:1px solid color-mix(in oklab, var(--text) 7%, transparent)}
     .nav{display:flex; align-items:center; justify-content:space-between; min-height:64px}
     .brand{display:flex; align-items:center; gap:.6rem; font-weight:800}
@@ -61,10 +62,12 @@
     .hamburger span::before, .hamburger span::after{content:""; position:absolute; inline-size:100%; block-size:100%; background:inherit; left:0}
     .hamburger span::before{top:-6px} .hamburger span::after{top:6px}
 
+    /* 모바일 메뉴 */
     .mobile-menu{display:none; padding:12px 0; border-top:1px solid color-mix(in oklab, var(--text) 7%, transparent)}
     .mobile-menu a{display:block; padding:12px 10px; border-radius:12px}
     .mobile-menu a:active{background:color-mix(in oklab, var(--text) 12%, transparent)}
 
+    /* ----- 히어로 ----- */
     .hero{padding:48px 0 28px; background:radial-gradient(80% 120% at 50% -10%, color-mix(in oklab, var(--brand) 15%, transparent), transparent 55%)}
     .hero .wrap{display:grid; gap:18px}
     .eyebrow{display:flex; align-items:center; gap:.6rem}
@@ -74,19 +77,24 @@
     .cta{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.6rem}
     .sub{font-size:.9rem; color:var(--muted)}
 
+    /* ----- 섹션 공통 ----- */
     section{padding:36px 0}
     .card{background:var(--surface); border:1px solid color-mix(in oklab, var(--text) 7%, transparent); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px}
 
+    /* ----- 특징(Features) ----- */
     .grid{display:grid; gap:14px}
     .features .grid{grid-template-columns: 1fr}
     .feature .icon{inline-size:38px; block-size:38px; border-radius:10px; display:grid; place-items:center; background:color-mix(in oklab, var(--brand) 20%, transparent); border:1px solid color-mix(in oklab, var(--brand) 35%, transparent); font-weight:800}
 
+    /* ----- 갤러리/카드 ----- */
     .cards{grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))}
     .thumb{aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:var(--muted-surface); border:1px solid color-mix(in oklab, var(--text) 7%, transparent)}
 
+    /* ----- 푸터 ----- */
     footer{border-top:1px solid color-mix(in oklab, var(--text) 7%, transparent); padding:30px 0 50px; color:var(--muted)}
 
-    @media (width >= 48rem){
+    /* ----- 반응형 브레이크포인트 ----- */
+    @media (width >= 48rem){ /* 768px */
       .nav-links{display:flex}
       .hamburger{display:none}
       .hero{padding:72px 0 46px}
@@ -95,23 +103,31 @@
       .hero .wrap{grid-template-columns: 1.1fr .9fr; align-items:center}
     }
 
-    @media (width >= 64rem){
+    @media (width >= 64rem){ /* 1024px */
       .hero{padding:90px 0 64px}
       .features .grid{gap:18px}
     }
   </style>
 </head>
 <body>
+  <!-- 헤더 -->
   <header>
-    <div class="container nav">
-      <a class="brand" href="#"><span class="logo"></span><span>MyBrand</span></a>
-      <nav class="nav-links">
+    <div class="container nav" role="navigation" aria-label="주요">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true"></span>
+        <span>MyBrand</span>
+      </a>
+
+      <nav class="nav-links" aria-label="주요 링크">
         <a href="#features">특징</a>
         <a href="#gallery">갤러리</a>
         <a href="#contact">문의</a>
         <a class="btn" href="#cta">시작하기</a>
       </nav>
-      <button class="hamburger" aria-label="메뉴 열기" aria-expanded="false"><span></span></button>
+
+      <button class="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+      </button>
     </div>
     <div id="mobileMenu" class="mobile-menu container" hidden>
       <a href="#features">특징</a>
@@ -121,12 +137,16 @@
     </div>
   </header>
 
-  <section class="hero">
+  <!-- 히어로 -->
+  <section id="top" class="hero">
     <div class="container wrap">
       <div>
-        <div class="eyebrow"><span class="tag">모바일 우선</span><span class="tag">초간단 배포</span></div>
+        <div class="eyebrow">
+          <span class="tag">모바일 우선</span>
+          <span class="tag">초간단 배포</span>
+        </div>
         <h1>핸드폰에서 바로 예쁘게 보이는 반응형 웹</h1>
-        <p class="lead">이 템플릿은 접근성, 속도, 디자인을 모두 고려했습니다.</p>
+        <p class="lead">이 템플릿은 접근성, 속도, 디자인을 모두 고려했습니다. 텍스트는 유동형 타이포그래피로, 레이아웃은 CSS Grid와 Flex를 사용합니다.</p>
         <div class="cta" id="cta">
           <a class="btn" href="#features">지금 살펴보기</a>
           <a class="btn secondary" href="#contact">문의하기</a>
@@ -134,27 +154,116 @@
         <p class="sub">GitHub Pages로 바로 배포 가능.</p>
       </div>
       <div class="card">
-        <div class="thumb"><img alt="데모 목업" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1400&auto=format&fit=crop" /></div>
+        <div class="thumb" aria-hidden="true">
+          <img alt="데모 목업" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1400&auto=format&fit=crop" />
+        </div>
+        <div style="padding-top:12px; color:var(--muted)">샘플 이미지는 Unsplash 제공.</div>
       </div>
     </div>
   </section>
 
+  <!-- 특징 -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2 style="margin:0 0 12px">핵심 특징</h2>
+      <div class="grid">
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>빠른 로딩</h3>
+          <p class="sub">한 파일, 최소 스크립트. 번들 없이도 충분히 빠릅니다.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">📱</div>
+          <h3>모바일 우선</h3>
+          <p class="sub">작은 화면에서 먼저 디자인하고 큰 화면으로 확장합니다.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">♿</div>
+          <h3>접근성 고려</h3>
+          <p class="sub">키보드 내비게이션과 명확한 대비, ARIA 속성 포함.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 갤러리 / 카드 레이아웃 예시 -->
+  <section id="gallery">
+    <div class="container">
+      <h2 style="margin:0 0 12px">카드 레이아웃 예시</h2>
+      <div class="grid cards">
+        <article class="card">
+          <div class="thumb"><img alt="샘플 1" src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=1400&auto=format&fit=crop" /></div>
+          <h3>카드 타이틀 1</h3>
+          <p class="sub">간단한 설명 텍스트가 들어갑니다.</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img alt="샘플 2" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1400&auto=format&fit=crop" /></div>
+          <h3>카드 타이틀 2</h3>
+          <p class="sub">간단한 설명 텍스트가 들어갑니다.</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img alt="샘플 3" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1400&auto=format&fit=crop" /></div>
+          <h3>카드 타이틀 3</h3>
+          <p class="sub">간단한 설명 텍스트가 들어갑니다.</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img alt="샘플 4" src="https://images.unsplash.com/photo-1547658719-acee05da1411?q=80&w=1400&auto=format&fit=crop" /></div>
+          <h3>카드 타이틀 4</h3>
+          <p class="sub">간단한 설명 텍스트가 들어갑니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 문의 -->
+  <section id="contact">
+    <div class="container">
+      <h2 style="margin:0 0 12px">문의</h2>
+      <form class="card" onsubmit="event.preventDefault(); alert('보내주셔서 감사합니다!');">
+        <label style="display:block; margin-bottom:8px">이름
+          <input required name="name" placeholder="홍길동" style="display:block; width:100%; padding:12px; border-radius:12px; background:var(--muted-surface); border:1px solid color-mix(in oklab, var(--text) 10%, transparent); color:var(--text)" />
+        </label>
+        <label style="display:block; margin:10px 0 8px">이메일
+          <input required type="email" name="email" placeholder="you@example.com" style="display:block; width:100%; padding:12px; border-radius:12px; background:var(--muted-surface); border:1px solid color-mix(in oklab, var(--text) 10%, transparent); color:var(--text)" />
+        </label>
+        <label style="display:block; margin:10px 0 12px">메시지
+          <textarea required name="message" rows="4" placeholder="무엇을 도와드릴까요?" style="display:block; width:100%; padding:12px; border-radius:12px; background:var(--muted-surface); border:1px solid color-mix(in oklab, var(--text) 10%, transparent); color:var(--text)"></textarea>
+        </label>
+        <div style="display:flex; gap:.6rem; flex-wrap:wrap">
+          <button class="btn" type="submit">보내기</button>
+          <a href="#top" class="btn secondary">맨 위로</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <footer>
-    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap">
+    <div class="container" style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap">
       <div>© <span id="year"></span> MyBrand. All rights reserved.</div>
+      <div style="display:flex; gap:10px">
+        <a href="#">이용약관</a>
+        <a href="#">개인정보</a>
+      </div>
     </div>
   </footer>
 
   <script>
+    // 모바일 메뉴 토글 (접근성 포함)
     const btn = document.querySelector('.hamburger');
     const menu = document.getElementById('mobileMenu');
     btn?.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!open));
       btn.setAttribute('aria-label', !open ? '메뉴 닫기' : '메뉴 열기');
-      menu.hidden = open;
+      menu.hidden = open; // 반대로
       menu.style.display = open ? 'none' : 'block';
     });
+    // 모바일 메뉴에서 링크 클릭하면 자동 닫힘
+    document.querySelectorAll('#mobileMenu a').forEach(a=>{
+      a.addEventListener('click', ()=>{ if(btn.getAttribute('aria-expanded')==='true') btn.click(); })
+    });
+
+    // 현재 연도 표시
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
